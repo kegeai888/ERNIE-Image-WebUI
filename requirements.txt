@@ -1,0 +1,9 @@
+torch
+transformers
+diffusers @ git+https://github.com/huggingface/diffusers
+accelerate
+sentencepiece
+gradio
+huggingface_hub[cli]
+Pillow
+pytest

@@ -1,0 +1,16 @@
+# model weights
+models/
+
+# generated outputs
+outputs/
+
+# local-only files
+CLAUDE.md
+cc.sh
+tasks/todo.md
+
+# python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/

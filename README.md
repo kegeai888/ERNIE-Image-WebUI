@@ -106,6 +106,40 @@ ERNIE-Image is an open text-to-image generation model developed by the ERNIE-Ima
 
 ## Quick Start
 
+### Local WebUI
+
+#### 1. Install dependencies
+```bash
+pip install -r requirements.txt
+```
+
+#### 2. Download models
+```bash
+bash scripts/download_models.sh
+```
+
+#### 3. Start WebUI
+```bash
+bash start_app.sh
+```
+
+`start_app.sh` will only check port `7860`, stop the old listener on that port, wait 2 seconds after the port is released, and then start the WebUI with `python app.py`.
+
+You can still override the port with `GRADIO_SERVER_PORT` when needed.
+
+#### 4. Low-VRAM recommendation
+- First run: use `ERNIE-Image-Turbo`, `512x512`, and keep `Use Prompt Enhancer` off.
+- `ERNIE-Image` with `1024x1024 / 50 steps` uses much more VRAM.
+- If you hit OOM, switch to Turbo first, lower resolution, and keep PE off.
+
+## Verification
+
+- Start WebUI without loading model: `python app.py`
+- Generate with ERNIE-Image: first run should lazily load model
+- Switch to ERNIE-Image-Turbo: UI defaults should update to 8 steps / 1.0 CFG
+- Check `outputs/` for saved images named `outputs_YYYYMMDDHHMMSS*.png`
+- Use `nvidia-smi` before and after model switch to confirm VRAM is released
+
 ### Diffusers
 
 Install the latest version of diffusers:
